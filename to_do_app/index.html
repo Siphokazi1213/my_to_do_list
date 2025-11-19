@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Advanced Task Manager</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="container">
+        <div id="page1-calendar-tasks" class="app-page active">
+            <div class="stats-header">
+                <div class="details">
+                    <h1>Task Manager</h1>
+                    <p id="current-list-date">Today, November 19, 2025</p> 
+                    <div id="progressBar">
+                        <div id="progress"></div>
+                    </div>
+                </div>
+                <div class="stats-numbers">
+                    <p id="numbers">0 / 0</p>
+                </div>
+            </div>
+
+            <div class="calendar-container">
+                <div class="calendar-header">
+                    <button id="prev-month">&lt;</button>
+                    <h3 id="current-month-year"></h3>
+                    <button id="next-month">&gt;</button>
+                </div>
+                <div class="calendar-grid">
+                    <div class="day-of-week">Sun</div><div class="day-of-week">Mon</div>
+                    <div class="day-of-week">Tue</div><div class="day-of-week">Wed</div>
+                    <div class="day-of-week">Thu</div><div class="day-of-week">Fri</div>
+                    <div class="day-of-week">Sat</div>
+                    <div class="days-container"></div>
+                </div>
+            </div>
+
+            <form id="task-form">
+    <div class="main-task-input-row"> 
+        <input type="text" id="task-text-input" placeholder="Write your task." required>
+        <button type="submit" id="add-task-btn">+</button>
+    </div>
+    
+    <div class="meta-inputs">
+        <input type="time" id="time-input"> 
+        <select id="priority-select">
+            <option value="Low">Low Priority</option>
+            <option value="Medium" selected>Medium Priority</option>
+            <option value="High">High Priority</option>
+        </select>
+        <input type="date" id="due-date-input">
+    </div>
+</form>
+<button id="goto-categories">Manage Categories & Tasks</button>
+<ul class="task-list"></ul>
+        </div> 
+
+        <div id="page2-categories" class="app-page">
+            <button class="back-btn" data-target="page1-calendar-tasks">&leftarrow; Back to Calendar</button>
+            <h2>Task Categories</h2>
+            <div class="category-grid">
+                </div>
+        </div>
+
+        <div id="page3-category-tasks" class="app-page">
+            <button class="back-btn" data-target="page2-categories">&leftarrow; Back to Categories</button>
+            <h2 id="category-task-header"></h2>
+            
+            <button id="show-new-task-form">Set New Task</button>
+
+            <div id="new-task-form" style="display: none;">
+                <input type="text" id="new-task-name" placeholder="Task Name (e.g., Run 5k)" required>
+                <textarea id="new-task-description" placeholder="Task Description..." rows="3"></textarea>
+                <button id="save-new-category-task">Save Task</button>
+                <hr>
+            </div>
+            
+            <h3>Previously Set Tasks</h3>
+            <ul id="category-task-list">
+                </ul>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

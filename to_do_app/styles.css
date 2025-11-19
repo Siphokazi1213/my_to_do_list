@@ -1,0 +1,566 @@
+/* --- Global Reset and Root Variables --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+:root {
+    /* Mapped from the Nude Color Palette */
+    --background: #804435;       /* FOLDS (Darkest Brown) */
+    --secondaryBackground: #83524D;  /* POWDER (Mid-Brown for containers) */
+    --text: #EFE6DF;             /* PEARLS (Lightest color for contrast text) */
+    --peach: #A66F5D;            /* SHIMMER (Action/Button color) */
+    --grey: #D1B9AE;             /* GLITTER (Input fields, secondary track) */
+    
+    /* Utility Colors for Task Indicators (using high contrast for visibility) */
+    --color-high: #E74C3C; /* Red for High Priority */
+    --color-medium: #F39C12; /* Orange for Medium Priority */
+    --color-low: #2ecc71;  /* Green for Low Priority */
+    --color-due: #3498DB;  /* Blue for Due Date */
+}
+body {
+    background-color: var(--background);
+    color: var(--text);
+    min-height: 100vh; 
+}
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+    padding: 20px; 
+}
+
+/* --- Multi-Page Styling --- */
+/* (Keep existing .app-page and .back-btn styles) */
+.back-btn, #goto-categories, #show-new-task-form, #save-new-category-task {
+    background-color: var(--peach); /* SHIMMER */
+    color: var(--background);       /* FOLDS */
+}
+.back-btn:hover, #goto-categories:hover, #show-new-task-form:hover {
+    background-color: #ba8c7b; /* Slightly lighter shade of SHIMMER */
+}
+
+/* --- Page 1 (Daily List) Styling --- */
+
+/* Calendar Container */
+.calendar-container {
+    width: 90%;
+    max-width: 500px;
+    background-color: var(--secondaryBackground); /* POWDER */
+    color: var(--text);                       /* PEARLS */
+}
+.calendar-header button {
+    color: var(--text); /* PEARLS */
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr); /* 7 equal columns */
+    text-align: center;
+    gap: 2px;
+}
+
+.days-container {
+    grid-column: 1 / 8; /* Makes the days-container span all 7 columns */
+    display: grid;
+    grid-template-columns: repeat(7, 1fr); /* 7 equal columns for the dates */
+    gap: 5px;
+}
+
+/* Day Cells */
+.day-cell {
+    padding: 8px 0;
+}
+
+.day-cell.selected {
+    background-color: var(--peach); /* SHIMMER */
+    color: var(--background);       /* FOLDS */
+}
+.day-cell.today {
+    border: 2px solid var(--peach); /* SHIMMER */
+}
+.day-cell.has-tasks::after {
+    background-color: var(--color-high); /* Use Red utility color for visibility */
+}
+
+/* Input Fields */
+#priority-select, #due-date-input, #time-input, 
+input[type="text"], #new-task-name, #new-task-description {
+    background-color: var(--grey); /* GLITTER */
+    color: var(--background);      /* FOLDS */
+}
+button[type="submit"] {
+    background-color: var(--peach); /* SHIMMER */
+    color: var(--background);       /* FOLDS */
+}
+
+/* Task List Items */
+.task-list li {
+    background-color: var(--secondaryBackground); /* POWDER */
+    color: var(--text);                          /* PEARLS */
+}
+.task-time {
+    background-color: var(--peach); /* SHIMMER */
+    color: var(--background);       /* FOLDS */
+}
+
+/* Priority Color Coding */
+.priority-low .priority-tag {
+    background-color: var(--color-low);
+}
+.priority-medium .priority-tag {
+    background-color: var(--color-medium);
+}
+.priority-high .priority-tag {
+    background-color: var(--color-high);
+}
+.due-date-tag {
+    background-color: var(--color-due);
+}
+
+/* Delete/Edit Buttons */
+.delete-btn {
+    color: var(--color-high); /* Red utility color */
+}
+.edit-btn {
+    color: var(--background); /* FOLDS */
+}
+
+
+/* --- Page 2 & 3 Styling --- */
+
+/* Category Buttons */
+.category-btn {
+    background-color: var(--secondaryBackground); /* POWDER */
+    color: var(--text);                          /* PEARLS */
+}
+.category-btn:hover {
+    background-color: var(--peach); /* SHIMMER */
+}
+
+/* Category Task Items */
+.category-task-item {
+    background-color: var(--secondaryBackground); /* POWDER */
+    color: var(--text);                          /* PEARLS */
+}
+.category-task-details .description {
+    color: var(--grey); /* GLITTER for secondary text */
+}
+
+/* Completed Task Overrides */
+.task-list li.completed {
+    opacity: 0.6;
+}
+.task-list li.completed .task-text {
+    text-decoration: line-through;
+    color: var(--grey);
+}
+.task-list li.completed .priority-tag,
+.task-list li.completed .due-date-tag {
+    opacity: 0.5;
+}
+
+/* --- Base Styles (Your Existing Code) --- */
+/* (Keep your existing * :root body container styles here) */
+
+/* --- Calendar Styling (New) --- */
+.stats-header {
+    width: 90%;
+    max-width: 500px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 20px;
+}
+
+#current-list-date {
+    font-size: 1rem;
+    color: var(--peach);
+    font-weight: 300;
+}
+
+.calendar-container {
+    width: 90%;
+    max-width: 500px;
+    background-color: var(--secondaryBackground);
+    color: var(--background);
+    border-radius: 8px;
+    padding: 15px;
+    margin-bottom: 20px;
+    box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1);
+}
+
+.calendar-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+}
+
+.calendar-header button {
+    background: none;
+    border: none;
+    font-size: 1.2rem;
+    cursor: pointer;
+    color: var(--background);
+    padding: 5px;
+}
+
+#current-month-year {
+    font-size: 1.2rem;
+}
+
+.calendar-grid {
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    text-align: center;
+    gap: 2px;
+}
+
+.day-of-week {
+    font-weight: bold;
+    font-size: 0.8rem;
+    padding: 5px 0;
+    color: #555;
+}
+
+.days-container {
+    grid-column: 1 / 8;
+    display: grid;
+    grid-template-columns: repeat(7, 1fr);
+    gap: 5px;
+}
+
+.day-cell {
+    padding: 8px 0;
+    cursor: pointer;
+    border-radius: 50%;
+    font-size: 0.9rem;
+    position: relative;
+    transition: background-color 0.2s;
+}
+
+.day-cell:hover:not(.empty) {
+    background-color: #fcebeb;
+}
+
+.day-cell.empty {
+    cursor: default;
+}
+
+.day-cell.today {
+    border: 2px solid var(--background);
+    font-weight: bold;
+}
+
+.day-cell.selected {
+    background-color: var(--background);
+    color: white;
+}
+
+/* Indicator for tasks */
+.day-cell.has-tasks::after {
+    content: '';
+    position: absolute;
+    bottom: 2px;
+    left: 50%;
+    transform: translateX(-50%);
+    width: 4px;
+    height: 4px;
+    background-color: #e74c3c; /* Red dot for tasks */
+    border-radius: 50%;
+}
+
+/* --- Form and Input Styling --- */
+
+/* Changed 'form' to display block to allow its children to manage sizing */
+form {
+    display: block; 
+    width: 90%;
+    max-width: 500px;
+    margin-bottom: 20px;
+}
+
+/* NEW: The main task input and add button */
+.main-task-input-row {
+    display: flex;
+    width: 100%; /* Spans the full width of the form container */
+    margin-bottom: 10px;
+}
+
+#task-text-input {
+    flex-grow: 1; /* Allows the text input to take up all available space */
+    padding: 12px 15px; /* Increased padding for a MEDIUM size */
+    border: none;
+    border-radius: 5px 0 0 5px; /* Rounded left side */
+    font-size: 1.1rem; 
+    color: var(--background);
+    background-color: var(--grey);
+}
+
+#add-task-btn {
+    padding: 10px 20px;
+    border: none;
+    background-color: var(--peach); /* SHIMMER */
+    color: var(--background);       /* FOLDS */
+    font-size: 1.5rem;
+    font-weight: bold;
+    cursor: pointer;
+    border-radius: 0 5px 5px 0; /* Rounded right side */
+    transition: background-color 0.2s;
+    /* Ensure the button height aligns with the input's increased padding */
+    height: 100%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+#add-task-btn:hover {
+    background-color: #ba8c7b; /* Slightly lighter shade of SHIMMER */
+}
+
+
+/* Secondary Metadata Inputs */
+.meta-inputs {
+    display: grid;
+    /* Use grid to ensure even sizing across the inputs */
+    grid-template-columns: repeat(auto-fit, minmax(100px, 1fr)); 
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 20px;
+}
+
+#priority-select, #due-date-input, #time-input {
+    padding: 12px 10px; /* Matching the vertical padding of the main input */
+    border-radius: 5px;
+    border: none;
+    font-size: 0.9rem;
+    color: var(--background);
+    background-color: var(--grey);
+}
+
+/* Category Button Width Alignment */
+#goto-categories {
+    width: 100%; /* Ensures this button is the same width as the form elements */
+    max-width: 500px;
+}
+
+
+/* --- Task List Enhancements --- */
+.task-list {
+    list-style: none;
+    width: 90%; 
+    max-width: 500px;
+}
+
+.task-list li {
+    flex-direction: column;
+    align-items: flex-start;
+    padding: 15px;
+    margin-bottom: 10px;
+    background-color: var(--secondaryBackground);
+    border-radius: 5px;
+    color: var(--background); 
+}
+
+.task-content {
+    display: flex;
+    justify-content: space-between;
+    width: 100%;
+    margin-bottom: 8px;
+    cursor: pointer; /* Makes the entire task clickable for completion */
+}
+
+.empty-message {
+    text-align: center;
+    color: var(--peach);
+    padding: 20px;
+    border: 1px dashed var(--peach);
+    border-radius: 5px;
+}
+
+/* (Keep your .task-text, .task-meta, .task-actions, .edit-btn, .delete-btn styles here) */
+/* (Keep your Priority Color Coding styles here: .priority-low, .priority-medium, .priority-high) */
+/* (Keep your .task-list li.completed styles here) */
+
+/* --- Base Styles (Keep your existing * :root body container styles here) --- */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+:root {
+    --background: #8f2d56;
+    --secondaryBackground: #f4acb7;
+    --text: #ffffff;
+    --peach: #ffe5d9; 
+    --grey: #d8e2dc;
+}
+body {
+    background-color: var(--background);
+    color: var(--text);
+    min-height: 100vh; 
+}
+.container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    margin-top: 20px;
+    padding: 20px; 
+}
+
+/* --- Multi-Page Styling --- */
+.app-page {
+    width: 100%;
+    max-width: 540px;
+    display: none; /* Hide all pages by default */
+}
+.app-page.active {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.back-btn, #goto-categories, #show-new-task-form, #save-new-category-task {
+    padding: 10px 15px;
+    margin-bottom: 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-weight: bold;
+    background-color: var(--peach);
+    color: var(--background);
+    transition: background-color 0.2s;
+}
+.back-btn:hover, #goto-categories:hover, #show-new-task-form:hover {
+    background-color: #ffd2b9;
+}
+
+/* --- Page 1 (Daily List) Updates --- */
+/* (Keep your existing stats-header, calendar-container, calendar-grid, day-cell styles here) */
+
+/* Updated Meta Inputs for Time */
+.meta-inputs {
+    display: flex;
+    gap: 10px;
+    width: 100%;
+    margin-bottom: 20px;
+    flex-wrap: wrap;
+}
+#priority-select, #due-date-input, #time-input {
+    padding: 8px;
+    border-radius: 5px;
+    border: none;
+    font-size: 0.9rem;
+    color: #333;
+    background-color: var(--grey);
+    flex-grow: 1; /* Allows inputs to share space */
+    min-width: 120px;
+}
+
+/* Task List with Time Display */
+.task-list li {
+    /* Keep existing styles */
+}
+.task-header-row {
+    width: 100%;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 5px;
+}
+.task-time {
+    font-weight: bold;
+    color: var(--background);
+    background-color: var(--peach);
+    padding: 2px 8px;
+    border-radius: 3px;
+    font-size: 0.8rem;
+}
+.task-list li.completed .task-time {
+    opacity: 0.5;
+}
+
+
+/* --- Page 2 (Categories) Styling --- */
+.category-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+    gap: 15px;
+    width: 100%;
+    margin-top: 20px;
+}
+.category-btn {
+    padding: 20px;
+    background-color: var(--secondaryBackground);
+    color: var(--background);
+    border: none;
+    border-radius: 8px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: transform 0.2s;
+}
+.category-btn:hover {
+    transform: scale(1.05);
+    background-color: var(--peach);
+}
+
+/* --- Page 3 (Category Tasks) Styling --- */
+#new-task-form {
+    width: 100%;
+    background-color: rgba(255, 255, 255, 0.1);
+    padding: 15px;
+    border-radius: 8px;
+    margin-bottom: 20px;
+}
+#new-task-name, #new-task-description {
+    width: 100%;
+    padding: 10px;
+    margin-bottom: 10px;
+    border: none;
+    border-radius: 5px;
+    font-size: 1rem;
+    color: #333;
+}
+#new-task-description {
+    resize: vertical;
+}
+#category-task-list {
+    list-style: none;
+    width: 100%;
+}
+.category-task-item {
+    background-color: var(--secondaryBackground);
+    color: var(--background);
+    padding: 15px;
+    margin-bottom: 10px;
+    border-radius: 5px;
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+}
+.category-task-details h4 {
+    cursor: pointer;
+    margin-bottom: 5px;
+    font-size: 1.1rem;
+}
+.category-task-details .description {
+    font-size: 0.9rem;
+    color: #666;
+    margin-bottom: 5px;
+}
+.category-task-item.completed {
+    opacity: 0.7;
+}
+.category-task-item.completed h4 {
+    text-decoration: line-through;
+}
+.delete-cat-task {
+    background: none;
+    border: none;
+    color: #c0392b;
+    font-size: 1.2rem;
+    cursor: pointer;
+}
